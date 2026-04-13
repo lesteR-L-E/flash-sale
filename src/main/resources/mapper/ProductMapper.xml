@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lec.flash_sale.mapper.ProductMapper">
+
+    <!-- 🔥 原子扣库存（防超卖核心） -->
+    <update id="decreaseStock">
+        UPDATE product
+        SET stock = stock - 1
+        WHERE id = #{productId}
+        AND stock > 0
+    </update>
+
+    <select id="selectAllProducts" resultType="Product">
+        SELECT *
+        FROM product
+    </select>
+
+    <select id="selectById" resultType="Product">
+        SELECT * FROM product WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="Product" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO product
+        (name, description, price, seckill_price, stock, locked_stock, start_time, end_time, status)
+        VALUES
+        (#{name}, #{description}, #{price}, #{seckillPrice}, #{stock}, #{lockedStock}, #{startTime}, #{endTime}, #{status})
+    </insert>
+
+    <select id="selectPriceById" resultType="double">
+        SELECT price FROM product WHERE id = #{productId}
+    </select>
+
+    <update id="addStock">
+        UPDATE product
+        SET stock = stock + #{quantity}
+        WHERE id = #{productId}
+    </update>
+
+</mapper>

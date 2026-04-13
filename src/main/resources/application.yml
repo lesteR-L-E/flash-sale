@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: flash-sale
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+  mail:
+    host: smtp.qq.com
+    port: 587
+    username: 3062835400@qq.com
+    password: vlazejndnaisdgij
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/flash_sale?useSSL=false&serverTimezone=UTC
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  redis:
+    host: localhost
+    port: 6379
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.lec.flash_sale.entity
+  configuration:
+    map-underscore-to-camel-case: true
